@@ -32,6 +32,26 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 
 ---
 
+
+## Start here — rrglab fork
+
+Hermes Agent is an open-source personal AI assistant maintained upstream by Nous Research. This repository is a fork; the official installers below install upstream Hermes, not this fork.
+
+**Use this fork from source (Linux/macOS/WSL2):** Git, Bash, internet access and platform build prerequisites are required. Use a separate data directory to avoid changing an existing Hermes installation.
+
+```bash
+git clone https://github.com/rrglab/hermes-agent.git
+cd hermes-agent
+export HERMES_HOME="$(mktemp -d)"
+export HERMES_RUNTIME_DIR="$HERMES_HOME/tools"
+source ./activate
+python -c 'from hermes_cli.main import main; main()' --help
+```
+
+Follow the [source setup instructions](website/docs/reference/package-management.md#developer-workflow) for the complete setup and [installation guide](website/docs/getting-started/installation.md) for Windows and other platforms. For interactive model use, configure your own provider; paid calls and external actions require permission. Do not enter credentials into source files.
+
+**Using an AI agent?** Read [AGENTS.md](AGENTS.md) before installing, modifying or testing the source checkout. Use an isolated environment and report observed results.
+
 ## Quick Install
 
 ### Linux, macOS, WSL2
