@@ -1,18 +1,24 @@
-# CodeRabbit configuration.
-#
-# Auto-review is DISABLED repo-wide: the app was enabled at the org level on
-# 2026-08-14 and immediately began reviewing every opened PR. This repo's
-# merge gate is CI ("All required checks pass (v2)") plus maintainer review —
-# CodeRabbit reviews carry no merge weight (protect-main ruleset requires
-# 0 approving reviews), so auto-firing on the full PR firehose adds comment
-# noise without gating value.
-#
-# The bot stays installed and summonable on demand: comment
-# `@coderabbitai review` on any PR to request a one-off review, or
-# `@coderabbitai ignore` to mute it on a PR it has already joined.
-#
-# To re-enable auto-review, flip `enabled: true` below (or delete this file —
-# the app default is on).
+# CodeRabbit review policy; existing repository-specific review instructions retained.
 reviews:
   auto_review:
-    enabled: false
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: true
+    base_branches:
+    - .*
+  enable_prompt_for_ai_agents: true
+  review_status: true
+  auto_apply_labels: true
+  finishing_touches:
+    autofix:
+      enabled: true
+    unit_tests:
+      enabled: true
+    simplify:
+      enabled: true
+    fix_ci:
+      enabled: true
+    resolve_merge_conflict:
+      enabled: true
+inheritance: true
